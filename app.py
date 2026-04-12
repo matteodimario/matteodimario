@@ -97,12 +97,19 @@ class BlogCommentHandler(SimpleHTTPRequestHandler):
                     self.send_error(400, "Missing required fields")
                     return
                 
+                # Validate website URL
+                website_raw = data.get('website', '').strip()
+                if website_raw and not website_raw.startswith(('http://', 'https://')):
+                    self.send_error(400, "Invalid website URL")
+                    return
+                website = website_raw[:200] if website_raw else None
+
                 # Create comment object
                 comment = {
                     'id': str(uuid.uuid4())[:8],
                     'author': data.get('author', '').strip()[:100],
                     'email': data.get('email', '').strip()[:100],
-                    'website': data.get('website', '').strip()[:200] if data.get('website') else None,
+                    'website': website,
                     'text': data.get('text', '').strip()[:5000],
                     'timestamp': datetime.now().isoformat(),
                     'post_id': data.get('post_id', '').strip()[:100],
