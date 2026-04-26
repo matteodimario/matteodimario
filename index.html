@@ -138,6 +138,23 @@
             text-decoration: underline;
         }
 
+        .audio-section {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .audio-section audio {
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .audio-label {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 6px;
+        }
+
         footer {
             margin-top: 60px;
             padding-top: 20px;
@@ -206,6 +223,13 @@
                     March 1, 2026
                 </div>
             </article>
+        </section>
+
+        <section class="audio-section">
+            <p class="audio-label">rip_song.mp3</p>
+            <audio controls>
+                <source src="/rip_song.mp3" type="audio/mpeg">
+            </audio>
         </section>
 
     </div>
