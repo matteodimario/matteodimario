@@ -3,152 +3,130 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matt Levine Money Stuff newsletter dashboard</title>
+    <title>Matt Levine Newsletter Dashboard</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            min-height: 100vh;
-            color: #e0e0e0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #ffffff;
+            color: #333;
             padding: 20px;
+            line-height: 1.6;
         }
-        
+
         .container {
-            max-width: 1400px;
+            max-width: 1000px;
             margin: 0 auto;
         }
-        
+
         h1 {
-            text-align: center;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 5px;
+            color: #000;
+            letter-spacing: 0.5px;
         }
-        
+
         .subtitle {
-            text-align: center;
-            color: #888;
+            color: #999;
             margin-bottom: 40px;
-            font-size: 1.1rem;
+            font-size: 14px;
+            font-style: italic;
         }
-        
+
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
             margin-bottom: 40px;
         }
-        
+
         .stat-card {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 25px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 20px;
             text-align: center;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
         }
-        
-        .stat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-        
+
         .stat-value {
-            font-size: 2.5rem;
-            font-weight: bold;
-            background: linear-gradient(90deg, #48dbfb, #ff6b6b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
+            font-size: 2rem;
+            font-weight: 500;
+            color: #000;
         }
-        
+
         .stat-label {
-            color: #888;
-            margin-top: 10px;
-            font-size: 0.95rem;
+            color: #999;
+            margin-top: 6px;
+            font-size: 13px;
         }
-        
+
         .section {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 30px;
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 24px;
         }
-        
+
         .section h2 {
             margin-bottom: 20px;
-            font-size: 1.5rem;
-            color: #48dbfb;
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
         }
-        
+
         .bar-chart {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
-        
+
         .bar-item {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
         }
-        
+
         .bar-label {
-            min-width: 150px;
-            font-size: 0.9rem;
+            min-width: 130px;
+            font-size: 13px;
+            color: #555;
         }
-        
+
         .bar-container {
             flex: 1;
-            height: 30px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
+            height: 24px;
+            background: #f5f5f5;
+            border-radius: 4px;
             overflow: hidden;
-            position: relative;
         }
-        
+
         .bar {
             height: 100%;
-            border-radius: 15px;
-            transition: width 0.5s ease;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            padding-right: 10px;
-            font-size: 0.85rem;
-            font-weight: bold;
-            color: #1a1a2e;
+            border-radius: 4px;
+            background: #a8d4f5;
         }
-        
-        .bar-tesla { background: linear-gradient(180deg, #48dbfb, #0abde3); }
-        .bar-meta { background: linear-gradient(180deg, #48dbfb, #0abde3); }
-        .bar-bitcoin { background: linear-gradient(180deg, #48dbfb, #0abde3); }
-        .bar-ethereum { background: linear-gradient(180deg, #48dbfb, #0abde3); }
-        .bar-memecoin { background: linear-gradient(180deg, #48dbfb, #0abde3); }
-        .bar-default { background: linear-gradient(180deg, #48dbfb, #0abde3); }
-        
+
+        .bar-count {
+            font-size: 12px;
+            color: #555;
+            min-width: 36px;
+            text-align: right;
+        }
+
         .vertical-bar-chart {
             display: flex;
             align-items: flex-end;
             justify-content: space-between;
-            height: 250px;
-            padding: 20px 10px;
-            border-bottom: 2px solid rgba(255,255,255,0.2);
-            gap: 8px;
+            height: 220px;
+            border-bottom: 1px solid #eee;
+            gap: 6px;
         }
-        
+
         .vertical-bar-item {
             display: flex;
             flex-direction: column;
@@ -157,123 +135,131 @@
             height: 100%;
             justify-content: flex-end;
         }
-        
+
+        .vertical-bar-value {
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 3px;
+            text-align: center;
+            line-height: 1;
+        }
+
         .vertical-bar {
             width: 100%;
-            border-radius: 6px 6px 0 0;
-            transition: height 0.5s ease;
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding-top: 8px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            color: #1a1a2e;
+            border-radius: 3px 3px 0 0;
+            background: #a8d4f5;
         }
-        
+
         .vertical-bar-label {
-            margin-top: 10px;
-            font-size: 0.75rem;
-            color: #888;
+            margin-top: 6px;
+            font-size: 11px;
+            color: #999;
             text-align: center;
         }
-        
+
         .word-cloud {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
             justify-content: center;
         }
-        
+
         .word {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            transition: all 0.3s;
+            background: #e8f2fb;
+            padding: 6px 12px;
+            border-radius: 4px;
+            color: #333;
         }
-        
+
         .word:hover {
-            background: rgba(72, 219, 251, 0.3);
-            transform: scale(1.1);
+            background: #a8d4f5;
         }
-        
-        .word.size-1 { font-size: 0.8rem; }
-        .word.size-2 { font-size: 1rem; }
-        .word.size-3 { font-size: 1.2rem; }
-        .word.size-4 { font-size: 1.5rem; }
-        .word.size-5 { font-size: 1.8rem; }
-        
+
+        .word.size-1 { font-size: 11px; }
+        .word.size-2 { font-size: 13px; }
+        .word.size-3 { font-size: 16px; }
+        .word.size-4 { font-size: 19px; }
+        .word.size-5 { font-size: 22px; }
+
         .footnote-stats {
             display: flex;
             justify-content: space-around;
             flex-wrap: wrap;
-            gap: 20px;
+            gap: 16px;
         }
-        
+
         .footnote-stat {
             text-align: center;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            min-width: 150px;
+            padding: 16px 24px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            min-width: 140px;
         }
-        
+
         .footnote-stat .value {
             font-size: 2rem;
-            font-weight: bold;
-            color: #feca57;
+            font-weight: 500;
+            color: #000;
         }
-        
+
         .footnote-stat .label {
-            color: #888;
+            color: #999;
             margin-top: 5px;
+            font-size: 13px;
         }
-        
+
         .trend-chart {
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
-        
+
+        .trend-chart:last-child {
+            margin-bottom: 0;
+        }
+
         .trend-chart h3 {
-            color: #feca57;
-            font-size: 1.1rem;
-            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
         }
-        
+
         .takeaways {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 16px;
-            padding: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid #eee;
+            border-radius: 6px;
+            padding: 24px;
         }
-        
+
         .takeaways h2 {
-            color: #feca57;
-            margin-bottom: 20px;
+            color: #000;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
         }
-        
-        .takeaway-item {
-            background: rgba(255, 255, 255, 0.03);
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border-left: 3px solid #48dbfb;
-        }
-        
+
         .takeaways ol {
             padding-left: 20px;
         }
-        
+
         .takeaways li {
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+            line-height: 1.7;
+            font-size: 15px;
+            color: #444;
+        }
+
+        .disclosure {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 13px;
+            color: #999;
             line-height: 1.6;
         }
-        
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #666;
-            font-size: 0.9rem;
+
+        @media (max-width: 600px) {
+            .bar-label { min-width: 80px; }
+            h1 { font-size: 24px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -281,7 +267,7 @@
     <div class="container">
         <h1>Matt Levine Newsletter Dashboard</h1>
         <p class="subtitle">Stats from "Money Stuff" in 2025</p>
-        
+
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-value" id="boring-issues">0</div>
@@ -304,27 +290,27 @@
                 <div class="stat-label">Number of Issues</div>
             </div>
         </div>
-        
+
         <div class="section">
             <h2>Top Companies Mentioned</h2>
             <div class="bar-chart" id="top-companies"></div>
         </div>
-        
+
         <div class="section">
             <h2>Matt's Favorite Cryptos</h2>
             <div class="bar-chart" id="top-crypto"></div>
         </div>
-        
+
         <div class="section">
             <h2>Average Word Count by Month (2025)</h2>
             <div class="vertical-bar-chart" id="monthly-words"></div>
         </div>
-        
+
         <div class="section">
             <h2>Most Common Words</h2>
             <div class="word-cloud" id="word-cloud"></div>
         </div>
-        
+
         <div class="section">
             <h2>Footnote Stats</h2>
             <div class="footnote-stats">
@@ -338,181 +324,157 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="section">
             <h2>Trends</h2>
-            
             <div class="trend-chart">
                 <h3>Kalshi Mentions</h3>
                 <div class="vertical-bar-chart" id="kalshi-chart"></div>
             </div>
-            
             <div class="trend-chart">
                 <h3>Polymarket Mentions</h3>
                 <div class="vertical-bar-chart" id="polymarket-chart"></div>
             </div>
-            
             <div class="trend-chart">
                 <h3>"Securities Fraud" Mentions</h3>
                 <div class="vertical-bar-chart" id="fraud-chart"></div>
             </div>
         </div>
-        
+
         <div class="takeaways">
             <h2>Takeaways</h2>
             <ol>
-                <li>It is very impressive how consistent is the average word count of Matt's newsletter. I wonder if he has a target or just randonly ends up being this consistent. Sounds like there should be a kalshi bet (excuse me, prediction) on this.</li>
-                <li>Interesting how Kalshi and Polymarket are a lot less correlated than I thought. But also interesting how they kind of arrived all of a suddent and then in bursts. It seems two years ago that he started talking about them, but it was just this August.</li>
-                <li>Securities fraud "clearly" have a cyclic trend. So if you have any interest in committing a fraud your best opportunity might be in the summer so that you might not recieve Matt's coverage.</li>
+                <li>It is very impressive how consistent is the average word count of Matt's newsletter. I wonder if he has a target or just randomly ends up being this consistent. Sounds like there should be a kalshi bet (excuse me, prediction) on this.</li>
+                <li>Interesting how Kalshi and Polymarket are a lot less correlated than I thought. But also interesting how they kind of arrived all of a sudden and then in bursts. It seems two years ago that he started talking about them, but it was just this August.</li>
+                <li>Securities fraud "clearly" have a cyclic trend. So if you have any interest in committing a fraud your best opportunity might be in the summer so that you might not receive Matt's coverage.</li>
                 <li>I guess he didn't do it on purpose but pretty cool he had 999 footnotes for the year.</li>
                 <li>It would be interesting to do some comparison with previous years to see how the stats evolved over time.</li>
             </ol>
-            <h2 style="margin-top: 30px;">Disclosure</h2>
-            Please take the stats with caution becuase there might be errors.
-            In particular there might be errors of data parsing, data cleaning, etc. which can affect the statistics. It is intended for informational purposes only. If you want to refine the code yourself you can do so at [link]
+            <div class="disclosure">
+                Please take the stats with caution because there might be errors of data parsing, data cleaning, etc. which can affect the statistics. Intended for informational purposes only. This is no way associated with Matt Levine, but just a product of one of his fans.
+            </div>
         </div>
-        
-        <footer>
-            Data extracted from Matt Levine's "Money Stuff" newsletter (2025 only)
-        </footer>
     </div>
-    
+
     <script>
-        fetch('newsletter_data.json')
+        fetch('matt_levine/newsletter_data.json')
             .then(response => response.json())
             .then(data => {
-        
+
         function animateValue(element, start, end, duration) {
             let startTimestamp = null;
             const step = (timestamp) => {
                 if (!startTimestamp) startTimestamp = timestamp;
                 const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-                const value = Math.floor(progress * (end - start) + start);
-                element.textContent = value.toLocaleString();
-                if (progress < 1) {
-                    window.requestAnimationFrame(step);
-                }
+                element.textContent = Math.floor(progress * (end - start) + start).toLocaleString();
+                if (progress < 1) window.requestAnimationFrame(step);
             };
             window.requestAnimationFrame(step);
         }
-        
+
         animateValue(document.getElementById('boring-issues'), 0, data.boring_issues, 1000);
         animateValue(document.getElementById('saylor-mentions'), 0, data.saylor_mentions, 1000);
         animateValue(document.getElementById('ackman-mentions'), 0, data.ackman_mentions, 1000);
         animateValue(document.getElementById('avg-words'), 0, data.avg_words, 1000);
         animateValue(document.getElementById('total-issues'), 0, data.total_issues, 1000);
         animateValue(document.getElementById('total-footones'), 0, data.total_footones, 1000);
-        
-        const avgFootonesEl = document.getElementById('avg-footones');
-        avgFootonesEl.textContent = data.avg_footones.toFixed(1);
-        
+        document.getElementById('avg-footones').textContent = data.avg_footones.toFixed(1);
+
         // Top companies
         const companiesContainer = document.getElementById('top-companies');
         const maxCompany = Math.max(...Object.values(data.top_companies));
-        
         Object.entries(data.top_companies).slice(0, 10).forEach(([company, count]) => {
-            const percentage = (count / maxCompany) * 100;
-            
+            const pct = (count / maxCompany) * 100;
             const item = document.createElement('div');
             item.className = 'bar-item';
             item.innerHTML = `
                 <div class="bar-label">${company}</div>
                 <div class="bar-container">
-                    <div class="bar bar-default" style="width: ${percentage}%">${count.toLocaleString()}</div>
+                    <div class="bar" style="width: ${pct}%"></div>
                 </div>
-            `;
+                <div class="bar-count">${count.toLocaleString()}</div>`;
             companiesContainer.appendChild(item);
         });
-        
+
         // Crypto chart
-        const cryptoContainer = document.getElementById('top-crypto');
         if (data.top_crypto) {
+            const cryptoContainer = document.getElementById('top-crypto');
             const maxCrypto = Math.max(...Object.values(data.top_crypto));
-            
             Object.entries(data.top_crypto).slice(0, 5).forEach(([crypto, count]) => {
-                const percentage = (count / maxCrypto) * 100;
-                
+                const pct = (count / maxCrypto) * 100;
                 const item = document.createElement('div');
                 item.className = 'bar-item';
                 item.innerHTML = `
                     <div class="bar-label">${crypto}</div>
                     <div class="bar-container">
-                        <div class="bar bar-default" style="width: ${percentage}%">${count.toLocaleString()}</div>
+                        <div class="bar" style="width: ${pct}%"></div>
                     </div>
-                `;
+                    <div class="bar-count">${count.toLocaleString()}</div>`;
                 cryptoContainer.appendChild(item);
             });
         }
-        
-        // Monthly word counts (vertical bars)
+
+        // Monthly word counts — baseline from meaningful min so differences are visible
         const monthlyContainer = document.getElementById('monthly-words');
         const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
         const sortedMonths = Object.keys(data.monthly_avg_words).sort();
-        const maxWords = Math.max(...Object.values(data.monthly_avg_words));
-        
+        const monthlyValues = Object.values(data.monthly_avg_words);
+        const maxWords = Math.max(...monthlyValues);
+        const minWords = Math.min(...monthlyValues);
+        const baseline = Math.max(0, minWords - (maxWords - minWords) * 0.5);
+
         sortedMonths.forEach(month => {
             const count = data.monthly_avg_words[month];
-            const percentage = (count / maxWords) * 100;
-            const [year, monthNum] = month.split('-');
+            const pct = ((count - baseline) / (maxWords - baseline)) * 100;
+            const [, monthNum] = month.split('-');
             const monthName = monthNames[parseInt(monthNum) - 1];
-            
             const item = document.createElement('div');
             item.className = 'vertical-bar-item';
             item.innerHTML = `
-                <div class="vertical-bar bar-default" style="height: ${percentage}%">${Math.round(count)}</div>
-                <div class="vertical-bar-label">${monthName}</div>
-            `;
+                <div class="vertical-bar-value">${Math.round(count)}</div>
+                <div class="vertical-bar" style="height: ${pct}%"></div>
+                <div class="vertical-bar-label">${monthName}</div>`;
             monthlyContainer.appendChild(item);
         });
-        
+
         // Word cloud
         const wordContainer = document.getElementById('word-cloud');
         const wordCounts = Object.values(data.top_words);
-        const maxWordsCloud = Math.max(...wordCounts);
-        const minWordsCloud = Math.min(...wordCounts);
-        
+        const maxWC = Math.max(...wordCounts);
+        const minWC = Math.min(...wordCounts);
         Object.entries(data.top_words).slice(0, 40).forEach(([word, count]) => {
-            const size = Math.ceil(((count - minWordsCloud) / (maxWordsCloud - minWordsCloud)) * 4) + 1;
+            const size = Math.ceil(((count - minWC) / (maxWC - minWC)) * 4) + 1;
             const span = document.createElement('span');
             span.className = `word size-${size}`;
             span.textContent = word;
             wordContainer.appendChild(span);
         });
-        
+
         // Trend charts
-        function renderTrendChart(containerId, dataObj, color) {
+        function renderTrendChart(containerId, dataObj) {
             const container = document.getElementById(containerId);
-            const sortedMonths = Object.keys(dataObj).sort();
+            const months = Object.keys(dataObj).sort();
             const maxVal = Math.max(...Object.values(dataObj), 1);
-            
-            sortedMonths.forEach(month => {
+            months.forEach(month => {
                 const count = dataObj[month];
-                const percentage = (count / maxVal) * 100;
-                const [year, monthNum] = month.split('-');
+                const pct = Math.max((count / maxVal) * 100, 2);
+                const [, monthNum] = month.split('-');
                 const monthName = monthNames[parseInt(monthNum) - 1];
-                
                 const item = document.createElement('div');
                 item.className = 'vertical-bar-item';
                 item.innerHTML = `
-                    <div class="vertical-bar" style="height: ${Math.max(percentage, 5)}%; background: ${color}">${count}</div>
-                    <div class="vertical-bar-label">${monthName}</div>
-                `;
+                    <div class="vertical-bar-value">${count}</div>
+                    <div class="vertical-bar" style="height: ${pct}%"></div>
+                    <div class="vertical-bar-label">${monthName}</div>`;
                 container.appendChild(item);
             });
         }
-        
-        if (data.monthly_kalshi) {
-            renderTrendChart('kalshi-chart', data.monthly_kalshi, 'linear-gradient(180deg, #ff6b6b, #ee5a5a)');
-        }
-        
-        if (data.monthly_polymarket) {
-            renderTrendChart('polymarket-chart', data.monthly_polymarket, 'linear-gradient(180deg, #a29bfe, #6c5ce7)');
-        }
-        
-        if (data.monthly_securities_fraud) {
-            renderTrendChart('fraud-chart', data.monthly_securities_fraud, 'linear-gradient(180deg, #feca57, #ff9f43)');
-        }
-            });
+
+        if (data.monthly_kalshi) renderTrendChart('kalshi-chart', data.monthly_kalshi);
+        if (data.monthly_polymarket) renderTrendChart('polymarket-chart', data.monthly_polymarket);
+        if (data.monthly_securities_fraud) renderTrendChart('fraud-chart', data.monthly_securities_fraud);
+
+        });
     </script>
 </body>
 </html>
