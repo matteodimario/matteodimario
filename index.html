@@ -182,14 +182,77 @@ footer {
                 max-width: 100%;
             }
         }
+
+        .links-bar {
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .links-bar-toggle {
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 12px 0;
+            font-family: inherit;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .links-bar-toggle:hover {
+            color: #000;
+        }
+
+        .links-bar-toggle .toggle-arrow {
+            font-size: 10px;
+            color: #999;
+            transition: transform 0.2s;
+        }
+
+        .links-bar.open .toggle-arrow {
+            transform: rotate(180deg);
+        }
+
+        .links-bar-list {
+            display: none;
+            list-style: disc;
+            padding: 4px 0 14px 18px;
+        }
+
+        .links-bar.open .links-bar-list {
+            display: block;
+        }
+
+        .links-bar-list li + li {
+            margin-top: 6px;
+        }
+
+        .links-bar-list a {
+            font-size: 14px;
+        }
     </style>
 </head>
 <body>
     <div class="wrapper">
         <header>
             <div class="site-title"><a href="/">&lt;matteodimario&gt;</a></div>
-            <p class="intro">I wanted to give you a chance, but you didn't pick it up. Because you wanted to shoot something political, unaware that the walls have fallen. Now it's come again the time to open everything. Biascica, <a href="https://https://www.youtube.com/watch?v=WbopcNPmt34.com">open everything!</a></p>
+            <p class="intro">I wanted to give you a chance, but you failed to seize it. Because you have tried to shoot something political, unaware that the walls have fallen. Now it's come again the time to open everything. Biascica, open everything! <a href="https://https://www.youtube.com/watch?v=WbopcNPmt34.com">(Boris season 3, ep. 13)</a></p>
         </header>
+
+        <div class="links-bar" id="linksBar">
+            <button class="links-bar-toggle" onclick="document.getElementById('linksBar').classList.toggle('open')">
+                Pages and links
+                <span class="toggle-arrow">▼</span>
+            </button>
+            <ul class="links-bar-list">
+                <li><a href="matt_levine/dashboard.html">Matt Levine Dashboard</a></li>
+                <li><a href="rip_song.mp3">Mr. RIP Song</a></li>
+            </ul>
+        </div>
 
         <section class="posts-section">
             <!-- Post 2  -->
@@ -201,7 +264,7 @@ footer {
             </article>
             <!-- Post 1  -->
             <article class="post">
-                <h2 class="post-title"><a href="posts/open_source_is_awesome.html">Open source is awesome</a></h2>
+                <h2 class="post-title"><a href="posts/open_everything.html">Open everything</a></h2>
                 <div class="post-meta">
                     March 1, 2026
                 </div>
