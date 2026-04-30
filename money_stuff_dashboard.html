@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matt Levine Newsletter Dashboard</title>
+    <title>Money Stats - Matt Levine newsletter dashboard</title>
     <style>
         * {
             margin: 0;
@@ -116,6 +116,11 @@
             color: #555;
             min-width: 36px;
             text-align: right;
+        }
+
+        .chart-scroll {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .vertical-bar-chart {
@@ -273,7 +278,6 @@
 
             .section {
                 padding: 16px;
-                overflow-x: auto;
                 margin-bottom: 16px;
             }
 
@@ -339,7 +343,9 @@
 
         <div class="section">
             <h2>Average Word Count by Month (2025)</h2>
-            <div class="vertical-bar-chart" id="monthly-words"></div>
+            <div class="chart-scroll">
+                <div class="vertical-bar-chart" id="monthly-words"></div>
+            </div>
         </div>
 
         <div class="section">
@@ -365,15 +371,21 @@
             <h2>Trends</h2>
             <div class="trend-chart">
                 <h3>Kalshi Mentions</h3>
-                <div class="vertical-bar-chart" id="kalshi-chart"></div>
+                <div class="chart-scroll">
+                    <div class="vertical-bar-chart" id="kalshi-chart"></div>
+                </div>
             </div>
             <div class="trend-chart">
                 <h3>Polymarket Mentions</h3>
-                <div class="vertical-bar-chart" id="polymarket-chart"></div>
+                <div class="chart-scroll">
+                    <div class="vertical-bar-chart" id="polymarket-chart"></div>
+                </div>
             </div>
             <div class="trend-chart">
                 <h3>"Securities Fraud" Mentions</h3>
-                <div class="vertical-bar-chart" id="fraud-chart"></div>
+                <div class="chart-scroll">
+                    <div class="vertical-bar-chart" id="fraud-chart"></div>
+                </div>
             </div>
         </div>
 
