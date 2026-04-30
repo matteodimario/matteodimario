@@ -257,9 +257,45 @@
         }
 
         @media (max-width: 600px) {
-            .bar-label { min-width: 80px; }
+            body { padding: 15px; }
+
             h1 { font-size: 24px; }
-            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+                margin-bottom: 24px;
+            }
+
+            .stat-card { padding: 14px 10px; }
+            .stat-value { font-size: 1.6rem; }
+            .stat-label { font-size: 12px; }
+
+            .section {
+                padding: 16px;
+                overflow-x: auto;
+                margin-bottom: 16px;
+            }
+
+            .takeaways { padding: 16px; }
+
+            .bar-label {
+                min-width: 80px;
+                font-size: 12px;
+            }
+
+            .bar-count { font-size: 11px; }
+
+            /* Vertical bar charts scroll horizontally rather than cramming 12 bars */
+            .vertical-bar-chart {
+                min-width: 480px;
+            }
+
+            .footnote-stats { flex-direction: column; }
+            .footnote-stat { width: 100%; }
+
+            .takeaways li { font-size: 14px; }
+            .disclosure { font-size: 12px; }
         }
     </style>
 </head>
