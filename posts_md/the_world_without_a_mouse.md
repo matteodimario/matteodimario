@@ -1,6 +1,6 @@
 ---
 title: The world without a mouse
-date: April 5, 2026
+date: April 1, 2026
 ---
 
 ### In the beginning was the keyboard

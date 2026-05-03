@@ -1,6 +1,6 @@
 ---
 title: Open everything
-date: March 5, 2026
+date: March 3, 2026
 ---
 
 ### But programming is so cool
