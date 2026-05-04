@@ -1,5 +1,5 @@
 ---
-title: Open everything
+title: Open source everything
 date: March 3, 2026
 ---
 
